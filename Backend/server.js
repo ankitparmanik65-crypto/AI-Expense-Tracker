@@ -31,7 +31,7 @@ const app = express();
 // 🔥 UPDATED CORS CONFIGURATION 
 app.use(cors({
   origin: [
-    "https://ai-expense-tracker-two-inly.vercel.app", //frontend URL
+    "https://ai-expense-tracker-two-inky.vercel.app", //frontend URL
     "http://localhost:5173" // For Local testing
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
