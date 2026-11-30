@@ -23,13 +23,21 @@ import coachRoutes from "./routes/coachRoutes.js";
 import backupRoutes from "./routes/backupRoutes.js";
 import planningRoutes from "./routes/planningRoutes.js";
 
-
 dotenv.config();
 connectDB();
 
 const app = express();
 
-app.use(cors());
+// 🔥 UPDATED CORS CONFIGURATION 
+app.use(cors({
+  origin: [
+    "https://ai-expense-tracker-two-inly.vercel.app", //frontend URL
+    "http://localhost:5173" // For Local testing
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -58,7 +66,6 @@ app.use("/api/tax", taxRoutes);
 app.use("/api/coach", coachRoutes);
 app.use("/api/backup", backupRoutes);
 app.use("/api/planning", planningRoutes);
-
 
 const PORT = process.env.PORT || 5000;
 
